@@ -13,10 +13,14 @@ function Photo({ photo, alt }) {
 }
 
 export default function Gallery({ home, onClose }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const ref = useRef(null);
   const [showMap, setShowMap] = useState(false);
-  const { id, name, title, address, photos } = home;
+  const { id, name, address, photos } = home;
+  // A home can carry its own translated headline and a full multi-paragraph text;
+  // the rest fall back to the fixed title and the short card description.
+  const title = i18n.exists(`homes.${id}.title`) ? t(`homes.${id}.title`) : home.title;
+  const paragraphs = i18n.exists(`homes.${id}.paragraphs`) ? t(`homes.${id}.paragraphs`, { returnObjects: true }) : [t(`homes.${id}.description`)];
 
   // No cleanup that closes the dialog: React's StrictMode runs effects twice in
   // development, and closing here fired onClose and shut the modal right after it opened.
@@ -41,7 +45,9 @@ export default function Gallery({ home, onClose }) {
         <p>
           <strong>{t(`homes.${id}.facts`)}</strong>
         </p>
-        <p>{t(`homes.${id}.description`)}</p>
+        {paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
         {address.includes('Tritone') && <p className="access-note">{t('apartments.accessNote')}</p>}
         <div className="location-block">
           <h3>{t('apartments.where')}</h3>
