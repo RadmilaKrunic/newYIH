@@ -65,7 +65,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Apri le foto di Chloè' }));
     await new Promise((r) => setTimeout(r, 20));
     expect(document.querySelector('dialog[open]')).not.toBeNull();
-    expect(within(document.querySelector('dialog')).getByRole('heading', { name: 'Chloè Apartment' })).toBeInTheDocument();
+    expect(within(document.querySelector('dialog')).getByRole('heading', { name: 'Appartamento Chloè – A pochi passi da Fontana di Trevi' })).toBeInTheDocument();
   });
 
   it('builds the WhatsApp request in the current language', async () => {
