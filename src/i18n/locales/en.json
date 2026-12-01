@@ -235,8 +235,16 @@
       "facts": "Up to 7 guests · 4th floor with lift"
     },
     "gabriella": {
-      "description": "One bedroom with a double bed and a living room with a sofa bed. Ideal for couples and families who want to stay on Via degli Ibernesi and enjoy the Monti neighbourhood.",
-      "facts": "Up to 4 guests · 1st floor with lift"
+      "title": "Ibernesi – Rome",
+      "description": "In the heart of Rome’s Monti neighbourhood, a short walk from the Imperial Forums and the Colosseum, Ibernesi is a quiet, welcoming apartment. It’s a convenient base for exploring Rome on foot and a peaceful place to unwind afterwards.",
+      "paragraphs": [
+        "Via degli Ibernesi 7 · 1 double bedroom · Living room with sofa bed · 1 bathroom · Small terrace · Up to 4 guests",
+        "In the heart of Rome’s Monti neighbourhood, a short walk from the Imperial Forums and the Colosseum, Ibernesi is a quiet, welcoming apartment. It’s a convenient base for exploring Rome on foot and a peaceful place to unwind afterwards.",
+        "The apartment has a bedroom with a double bed, a living room with a sofa bed and one bathroom. The small terrace is a lovely spot for a morning coffee or a break outdoors after a day of sightseeing.",
+        "The apartment is on the ground floor, with all rooms on one level. Ground-floor access makes coming and going easy for families with pushchairs.",
+        "You’ll have the entire apartment to yourselves, with room for up to four guests."
+      ],
+      "facts": "Up to 4 guests · Ground floor"
     },
     "maya": {
       "title": "Quattro Cantoni – Rome",

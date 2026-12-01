@@ -235,8 +235,16 @@
       "facts": "Fino a 7 ospiti · 4° piano con ascensore"
     },
     "gabriella": {
-      "description": "Una camera con letto matrimoniale e un soggiorno con divano letto. Una soluzione per coppie e famiglie che desiderano soggiornare in Via degli Ibernesi e vivere la zona di Monti.",
-      "facts": "Fino a 4 ospiti · 1° piano con ascensore"
+      "title": "Ibernesi – Roma",
+      "description": "Nel cuore del rione Monti, a pochi passi dai Fori Imperiali e dal Colosseo, Ibernesi è un appartamento accogliente e particolarmente silenzioso, ideale per esplorare Roma a piedi e rilassarsi al rientro.",
+      "paragraphs": [
+        "Via degli Ibernesi 7 · 1 camera matrimoniale · Soggiorno con divano letto · 1 bagno · Terrazzino · Fino a 4 ospiti",
+        "Nel cuore del rione Monti, a pochi passi dai Fori Imperiali e dal Colosseo, Ibernesi è un appartamento accogliente e particolarmente silenzioso, ideale per esplorare Roma a piedi e rilassarsi al rientro.",
+        "L’appartamento dispone di una camera con letto matrimoniale, un soggiorno con divano letto e un bagno. Il piccolo terrazzino è perfetto per un caffè al mattino o una pausa all’aperto dopo una giornata in città.",
+        "Situato al piano terra, l’appartamento si sviluppa interamente su un unico livello. Si accede senza prendere l’ascensore, una comodità per le famiglie con passeggino.",
+        "L’intero appartamento è riservato agli ospiti e può accogliere fino a 4 persone."
+      ],
+      "facts": "Fino a 4 ospiti · Piano terra"
     },
     "maya": {
       "title": "Quattro Cantoni – Roma",
