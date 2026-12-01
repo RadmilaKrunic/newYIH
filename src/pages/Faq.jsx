@@ -2,8 +2,9 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { whatsappUrl } from '../data/contact.js';
-import { answerParts, homeAnchor } from '../data/faq.js';
-import { localePath } from '../i18n/paths.js';
+import { answerParts } from '../data/faq.js';
+import { apartmentById } from '../data/apartments.js';
+import { apartmentPath, localePath } from '../i18n/paths.js';
 
 // Desktop-style folder icon: the selected topic shows an open folder with papers inside.
 function FolderIcon({ open }) {
@@ -81,7 +82,9 @@ export default function Faq() {
                       typeof part === 'string' ? (
                         part
                       ) : (
-                        <Link key={n} to={`${localePath(lang)}#${homeAnchor(part.homeId)}`}>{part.text}</Link>
+                        <Link key={n} to={apartmentById(part.homeId) ? apartmentPath(lang, apartmentById(part.homeId).slug) : localePath(lang)}>
+                          {part.text}
+                        </Link>
                       ),
                     )}
                   </p>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mapEmbedUrl, mapUrl } from '../data/apartments.js';
 import { whatsappUrl } from '../data/contact.js';
@@ -23,15 +23,23 @@ export default function Gallery({ home, onClose }) {
   const title = i18n.exists(`homes.${id}.title`) ? t(`homes.${id}.title`) : home.title;
   const paragraphs = i18n.exists(`homes.${id}.paragraphs`) ? t(`homes.${id}.paragraphs`, { returnObjects: true }) : [t(`homes.${id}.description`)];
 
+  // The dialog is rendered `open`, so an apartment's prerendered page shows its
+  // details as plain HTML before any JavaScript runs. Here it becomes a real modal
+  // (backdrop, focus, Esc); removing `open` first does not fire a close event.
   // No cleanup that closes the dialog: React's StrictMode runs effects twice in
   // development, and closing here fired onClose and shut the modal right after it opened.
   // Unmounting removes the dialog from the page, which closes it anyway.
-  useEffect(() => {
-    if (!ref.current.open) ref.current.showModal();
+  const modal = useRef(false);
+  useLayoutEffect(() => {
+    if (modal.current) return;
+    modal.current = true;
+    const dialog = ref.current;
+    if (dialog.open) dialog.removeAttribute('open');
+    dialog.showModal();
   }, []);
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="gallery-title">
+    <dialog ref={ref} open onClose={onClose} aria-labelledby="gallery-title">
       <button type="button" className="btn" onClick={() => ref.current.close()}>
         {t('apartments.close')}
       </button>
