@@ -8,6 +8,10 @@
 // only while src/photos/<folder>/ is empty; run `npm run fetch-photos` once to
 // copy them into the repo.
 //
+// `slug` is the apartment's own web address (/appartamenti/<slug>/ and
+// /en/apartments/<slug>/). Once the site is live, keep it unchanged even if the
+// name changes: Google and shared links already point to it.
+//
 // Description and capacity text live in src/i18n/locales/<lang>.json under
 // homes.<id>, so every apartment can be translated.
 
@@ -20,15 +24,16 @@ const TALL = { ratio: '1290/1935', offset: '-33.3333%' };
 const WIDE = { ratio: '1290/858', offset: '-75.1163%' };
 
 export const apartments = [
-  { id: 'noah', name: 'Noah', title: 'Noah Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'noah', seedPhotos: range(4) },
-  { id: 'chloe', name: 'Chloè', title: 'Chloè Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'chloe', seedPhotos: range(9) },
-  { id: 'luxury', name: 'Trevi Luxury', title: 'Trevi Luxury Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'luxury', seedPhotos: range(8) },
-  { id: 'linda', name: 'Linda', title: 'Casa Linda', zone: 'trevi', address: 'Via del Tritone 53', folder: 'linda', seedPhotos: range(9) },
-  { id: 'deluxe', name: 'Deluxe', title: 'Deluxe Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'deluxe', seedPhotos: range(9) },
-  { id: 'babuino72', name: 'Spagna Suite · Babuino 72', title: 'Spagna Suite', zone: 'spagna', address: 'Via del Babuino 72', folder: 'babuino72', seedPhotos: range(10) },
-  { id: 'babuino164', name: 'Spagna Suite · Babuino 164', title: 'Spagna Suite 2', zone: 'spagna', address: 'Via del Babuino 164', folder: 'babuino164', seedPhotos: range(10) },
+  { id: 'noah', slug: 'noah', name: 'Noah', title: 'Noah Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'noah', seedPhotos: range(4) },
+  { id: 'chloe', slug: 'chloe', name: 'Chloè', title: 'Chloè Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'chloe', seedPhotos: range(9) },
+  { id: 'luxury', slug: 'trevi-luxury', name: 'Trevi Luxury', title: 'Trevi Luxury Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'luxury', seedPhotos: range(8) },
+  { id: 'linda', slug: 'casa-linda', name: 'Linda', title: 'Casa Linda', zone: 'trevi', address: 'Via del Tritone 53', folder: 'linda', seedPhotos: range(9) },
+  { id: 'deluxe', slug: 'deluxe', name: 'Deluxe', title: 'Deluxe Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'deluxe', seedPhotos: range(9) },
+  { id: 'babuino72', slug: 'spagna-suite-babuino-72', name: 'Spagna Suite · Babuino 72', title: 'Spagna Suite', zone: 'spagna', address: 'Via del Babuino 72', folder: 'babuino72', seedPhotos: range(10) },
+  { id: 'babuino164', slug: 'spagna-suite-babuino-164', name: 'Spagna Suite · Babuino 164', title: 'Spagna Suite 2', zone: 'spagna', address: 'Via del Babuino 164', folder: 'babuino164', seedPhotos: range(10) },
   {
     id: 'veneto',
+    slug: 'veneto-luxury',
     name: 'Veneto Luxury Big Apartment',
     title: 'Veneto Luxury Big Apartment',
     zone: 'veneto',
@@ -36,10 +41,11 @@ export const apartments = [
     folder: 'veneto',
     seedPhotos: ['1.jpg', '0.jpg', ...range(10).slice(2)],
   },
-  { id: 'barberini', name: 'New Suite Barberini', title: 'New Suite Barberini', zone: 'veneto', address: 'Via Emilia 47', folder: 'barberini', seedPhotos: range(10) },
-  { id: 'vatican', name: 'Vaticano · Prati', title: 'Vatican Apartment', zone: 'prati', address: 'Via Costantino Morin 27', folder: 'vatican', seedPhotos: range(10) },
+  { id: 'barberini', slug: 'suite-barberini', name: 'New Suite Barberini', title: 'New Suite Barberini', zone: 'veneto', address: 'Via Emilia 47', folder: 'barberini', seedPhotos: range(10) },
+  { id: 'vatican', slug: 'vaticano-prati', name: 'Vaticano · Prati', title: 'Vatican Apartment', zone: 'prati', address: 'Via Costantino Morin 27', folder: 'vatican', seedPhotos: range(10) },
   {
     id: 'gabriella',
+    slug: 'domus-gabriella',
     name: 'Domus Gabriella',
     title: 'Domus Gabriella',
     zone: 'monti',
@@ -49,6 +55,7 @@ export const apartments = [
   },
   {
     id: 'maya',
+    slug: 'domus-maya',
     name: 'Domus Maya',
     title: 'Domus Maya Apartment',
     zone: 'monti',
@@ -64,3 +71,6 @@ export const mapUrl = (address) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery(address))}`;
 export const mapEmbedUrl = (address) =>
   `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery(address))}&output=embed`;
+
+export const apartmentBySlug = (slug) => apartments.find((a) => a.slug === slug);
+export const apartmentById = (id) => apartments.find((a) => a.id === id);

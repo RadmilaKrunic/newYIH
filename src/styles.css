@@ -64,3 +64,4 @@
 .faq-answer .faq-ask{display:inline-block;margin:-6px 0 20px;font-size:13px;letter-spacing:.3px}
 .property-facts h4{font:19px Georgia;margin:24px 0 4px}
 .address-link{color:inherit;text-decoration:underline;text-underline-offset:3px}.address-link:hover{color:#8a6a43}
+.card .body a.btn{display:inline-flex;font-size:13px;font-weight:normal}.card a.photo-button{margin-top:0}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import i18n from '../i18n/index.js';
-import { langFromPath, localePath, pageFromPath } from '../i18n/paths.js';
+import { apartmentPath, langFromPath, localePath, pageFromPath, slugFromPath, translatePath } from '../i18n/paths.js';
+import { apartmentBySlug, apartments } from '../data/apartments.js';
 import { applySeo, headHtml, seoFor, SITE_URL } from '../seo.js';
 
 describe('language URLs', () => {
@@ -14,6 +15,22 @@ describe('language URLs', () => {
     expect(pageFromPath('/en')).toBe('');
     expect(localePath('it')).toBe('/');
     expect(localePath('en', 'faq')).toBe('/en/faq/');
+  });
+
+  it('gives every apartment a unique address in each language', () => {
+    expect(apartmentPath('it', 'noah')).toBe('/appartamenti/noah/');
+    expect(apartmentPath('en', 'noah')).toBe('/en/apartments/noah/');
+    expect(slugFromPath('/en/apartments/noah/')).toBe('noah');
+    expect(slugFromPath('/appartamenti/noah')).toBe('noah');
+    expect(slugFromPath('/en/appartamenti/noah/')).toBeNull();
+    expect(slugFromPath('/apartments/noah/')).toBeNull();
+    expect(slugFromPath('/en/faq/')).toBeNull();
+    expect(pageFromPath('/en/apartments/noah/')).toBe('');
+    expect(translatePath('/en/apartments/noah/', 'it')).toBe('/appartamenti/noah/');
+    expect(translatePath('/en/faq/', 'it')).toBe('/faq/');
+    const slugs = apartments.map((a) => a.slug);
+    expect(new Set(slugs).size).toBe(apartments.length);
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });
 
@@ -55,5 +72,27 @@ describe('seoFor', () => {
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
     expect(document.querySelector('link[rel="canonical"]').href).toBe(`${SITE_URL}/en/`);
     expect(document.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(1);
+  });
+
+  it('gives an apartment page its own title, description, canonical, hreflang and structured data', () => {
+    const noah = apartmentBySlug('noah');
+    const seo = seoFor(i18n.getFixedT('it'), 'it', '', noah);
+    expect(seo.title).toBe('Appartamento Noah – A pochi passi da Fontana di Trevi | Your Italian Holidays');
+    expect(seo.description.length).toBeLessThanOrEqual(160);
+    expect(seo.url).toBe(`${SITE_URL}/appartamenti/noah/`);
+    expect(seo.alternates).toEqual([
+      { hreflang: 'it', href: `${SITE_URL}/appartamenti/noah/` },
+      { hreflang: 'en', href: `${SITE_URL}/en/apartments/noah/` },
+      { hreflang: 'x-default', href: `${SITE_URL}/appartamenti/noah/` },
+    ]);
+    const [business, apartment, breadcrumb] = seo.jsonLd;
+    expect(business.containsPlace[0].url).toBe(`${SITE_URL}/appartamenti/noah/`);
+    expect(apartment['@type']).toBe('Apartment');
+    expect(apartment.url).toBe(seo.url);
+    expect(apartment.address.streetAddress).toBe('Via del Tritone 53');
+    expect(apartment.occupancy.maxValue).toBe(8);
+    expect(apartment.image.length).toBeGreaterThan(0);
+    expect(breadcrumb['@type']).toBe('BreadcrumbList');
+    expect(seo.image).toBe(apartment.image[0]);
   });
 });

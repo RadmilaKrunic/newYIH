@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { apartments, mapUrl, ZONES } from '../data/apartments.js';
 import { photosFor } from '../data/photos.js';
@@ -7,29 +7,38 @@ import { whatsappUrl } from '../data/contact.js';
 import AddressLink from './AddressLink.jsx';
 import Gallery from './Gallery.jsx';
 import { homeAnchor } from '../data/faq.js';
+import { apartmentPath, langFromPath, localePath, slugFromPath } from '../i18n/paths.js';
 
 const homes = apartments.map((a) => ({ ...a, photos: photosFor(a) }));
 
 export default function Apartments() {
   const { t } = useTranslation();
   const [zone, setZone] = useState('all');
-  const [openId, setOpenId] = useState(null);
-  const { hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
+  const navigate = useNavigate();
+  const lang = langFromPath(pathname);
 
-  const [seenHash, setSeenHash] = useState(null);
+  // The open popup comes from the address (/appartamenti/<slug>/, /en/apartments/<slug>/),
+  // so it can be shared, indexed, and closed with the browser's back button.
+  const slug = slugFromPath(pathname);
+  const opened = homes.find((h) => h.slug === slug);
+  const linkTo = (h) => apartmentPath(lang, h.slug);
+  const linkState = { fromList: true };
 
-  // `/#casa-<id>` (linked from the FAQ) opens that apartment's details, once per navigation.
-  if (hash !== seenHash) {
-    setSeenHash(hash);
+  // Closing returns to where the visitor was: back in history after clicking a card,
+  // otherwise (a shared link, the FAQ) to the home page in place of the apartment's address.
+  const close = () => {
+    if (state?.fromList) navigate(-1);
+    else navigate(localePath(lang), { replace: true });
+  };
+
+  // Old `/#casa-<id>` links move to the apartment's own address.
+  useEffect(() => {
     const home = homes.find((h) => `#${homeAnchor(h.id)}` === hash);
-    if (home) {
-      setZone('all');
-      setOpenId(home.id);
-    }
-  }
+    if (home) navigate(apartmentPath(lang, home.slug), { replace: true });
+  }, [hash, lang, navigate]);
 
   const visible = zone === 'all' ? homes : homes.filter((h) => h.zone === zone);
-  const opened = homes.find((h) => h.id === openId);
 
   return (
     <section id="appartamenti" style={{ paddingTop: 25 }}>
@@ -51,9 +60,9 @@ export default function Apartments() {
         {visible.map((h) => (
           <article key={h.id} id={homeAnchor(h.id)} className="card">
             {h.photos[0] && (
-              <button type="button" className="photo-button" onClick={() => setOpenId(h.id)} aria-label={t('apartments.openPhotos', { name: h.name })}>
+              <Link to={linkTo(h)} state={linkState} preventScrollReset className="photo-button" aria-label={t('apartments.openPhotos', { name: h.name })}>
                 <img loading="lazy" src={h.photos[0].src} alt={t('apartments.coverAlt', { name: h.name })} />
-              </button>
+              </Link>
             )}
             <div className="body">
               <div className="place">
@@ -69,9 +78,9 @@ export default function Apartments() {
               <a className="map-card-link" href={mapUrl(h.address)} target="_blank" rel="noopener noreferrer">
                 {t('apartments.map')}
               </a>
-              <button type="button" className="btn" onClick={() => setOpenId(h.id)}>
+              <Link to={linkTo(h)} state={linkState} preventScrollReset className="btn">
                 {t('apartments.open')}
-              </button>
+              </Link>
               <a href={whatsappUrl(t('apartments.askDetailsMessage', { name: h.name }))} target="_blank" rel="noopener noreferrer">
                 {t('apartments.askDetails')}
               </a>
@@ -80,7 +89,7 @@ export default function Apartments() {
         ))}
       </div>
       <p className="notice">{t('apartments.notice')}</p>
-      {opened && <Gallery home={opened} onClose={() => setOpenId(null)} />}
+      {opened && <Gallery key={opened.id} home={opened} onClose={close} />}
     </section>
   );
 }

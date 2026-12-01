@@ -5,14 +5,24 @@ import { apartments } from './data/apartments.js';
 import { contact } from './data/contact.js';
 import { photosFor, siteImage } from './data/photos.js';
 import { LANGUAGES } from './i18n/index.js';
-import { DEFAULT_LANG, localePath, MOMENTS_PAGE } from './i18n/paths.js';
+import { apartmentPath, DEFAULT_LANG, localePath, MOMENTS_PAGE } from './i18n/paths.js';
 import { answerText } from './data/faq.js';
 
 export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://www.youritalianholidays.com').replace(/\/+$/, '');
 
 const absolute = (url) => (/^https?:\/\//.test(url) ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`);
 
-function structuredData(t, lang, page, url) {
+// The apartment's own headline, as shown in its popup.
+const apartmentTitle = (t, a) => t(`homes.${a.id}.title`, { defaultValue: a.title }).replace(/\s+/g, ' ');
+
+// A search-result description: the card text, cut at a word near 160 characters.
+function shortDescription(text, max = 160) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}…`;
+}
+
+function structuredData(t, lang, page, url, apartment) {
   const business = {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
@@ -45,11 +55,13 @@ function structuredData(t, lang, page, url) {
     containsPlace: apartments.map((a) => ({
       '@type': 'Apartment',
       name: a.title,
+      url: absolute(apartmentPath(lang, a.slug)),
       description: t(`homes.${a.id}.description`),
       image: photosFor(a).slice(0, 3).map((p) => absolute(p.src)),
       address: { '@type': 'PostalAddress', streetAddress: a.address, addressLocality: 'Roma', addressCountry: 'IT' },
     })),
   };
+  if (apartment) return [business, ...apartmentData(t, lang, apartment, url)];
   if (page === MOMENTS_PAGE) return [business, ...momentsData(t, url)];
   if (page !== 'faq') return [business];
   return [
@@ -63,6 +75,40 @@ function structuredData(t, lang, page, url) {
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: answerText(a) },
       })),
+    },
+  ];
+}
+
+// One apartment's page: the apartment itself and where it sits in the site.
+function apartmentData(t, lang, a, url) {
+  const guests = Number(t(`homes.${a.id}.facts`).match(/\d+/)?.[0]);
+  const name = apartmentTitle(t, a);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Apartment',
+      '@id': `${url}#apartment`,
+      name,
+      description: t(`homes.${a.id}.description`),
+      url,
+      image: photosFor(a).map((p) => absolute(p.src)),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: a.address,
+        addressLocality: 'Roma',
+        addressRegion: 'RM',
+        addressCountry: 'IT',
+      },
+      ...(guests ? { occupancy: { '@type': 'QuantitativeValue', maxValue: guests, unitText: 'guests' } } : {}),
+      containedInPlace: { '@id': `${SITE_URL}/#business` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Your Italian Holidays', item: absolute(localePath(lang)) },
+        { '@type': 'ListItem', position: 2, name, item: url },
+      ],
     },
   ];
 }
@@ -111,8 +157,12 @@ const TITLES = {
   [MOMENTS_PAGE]: ['moments.meta.title', 'moments.meta.description'],
 };
 
-/** All head data for one page in one language. `t` must be fixed to that language. */
-export function seoFor(t, lang, page = '') {
+/**
+ * All head data for one page in one language. `t` must be fixed to that language.
+ * With `apartment` (an entry of data/apartments.js), the data is that apartment's own page.
+ */
+export function seoFor(t, lang, page = '', apartment = null) {
+  if (apartment) return apartmentSeo(t, lang, apartment);
   const url = absolute(localePath(lang, page));
   const [titleKey, descriptionKey] = TITLES[page] ?? ['meta.title', 'meta.description'];
   const title = t(titleKey);
@@ -129,6 +179,24 @@ export function seoFor(t, lang, page = '') {
     image: absolute(siteImage('bruna-doppiopetto.png')),
     ogLocale: t('meta.ogLocale'),
     jsonLd: structuredData(t, lang, page, url),
+  };
+}
+
+function apartmentSeo(t, lang, a) {
+  const url = absolute(apartmentPath(lang, a.slug));
+  const cover = photosFor(a)[0];
+  return {
+    lang,
+    title: `${apartmentTitle(t, a)} | Your Italian Holidays`,
+    description: shortDescription(t(`homes.${a.id}.description`)),
+    url,
+    alternates: [
+      ...LANGUAGES.map((l) => ({ hreflang: l.code, href: absolute(apartmentPath(l.code, a.slug)) })),
+      { hreflang: 'x-default', href: absolute(apartmentPath(DEFAULT_LANG, a.slug)) },
+    ],
+    image: absolute(cover ? cover.src : siteImage('bruna-doppiopetto.png')),
+    ogLocale: t('meta.ogLocale'),
+    jsonLd: structuredData(t, lang, '', url, a),
   };
 }
 

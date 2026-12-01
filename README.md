@@ -45,6 +45,9 @@ and register it in `src/i18n/index.js` and `src/i18n/paths.js`.
 ## SEO
 
 - Each language has its own URL: Italian at `/` and `/faq/`, English at `/en/` and `/en/faq/`.
+- Each apartment has its own URL too: `/appartamenti/<slug>/` and `/en/apartments/<slug>/` (slugs in
+  `src/data/apartments.js`). It shows the home page with that apartment's popup open; clicking a card opens the
+  popup and changes the address, and Back or Close returns to the list. Keep a slug unchanged once the site is live.
 - `npm run build` prerenders every page to real HTML (`dist/index.html`, `dist/en/index.html`, ...), so search engines
   and link previews see the full content, title, description, canonical URL, hreflang links, Open Graph tags and
   JSON-LD structured data (LodgingBusiness with every apartment, plus FAQPage) without running JavaScript.
