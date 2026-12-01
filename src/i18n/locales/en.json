@@ -80,6 +80,7 @@
     "where": "Where it is",
     "showMap": "Show the map",
     "openMaps": "Open in Google Maps ↗",
+    "addressLink": "Open {{address}} in Google Maps (new tab)",
     "mapTitle": "Map of {{address}}, Rome",
     "tailored": "Your stay, made to measure",
     "tailoredText": "Before you arrive we help you choose the bed arrangement that suits your group. On request, through our partners we can book private transfers, guided tours, a photographer and babysitters, subject to availability. Prices and conditions are confirmed before you book.",

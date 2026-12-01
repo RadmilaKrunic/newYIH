@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { apartments, mapUrl, ZONES } from '../data/apartments.js';
 import { photosFor } from '../data/photos.js';
 import { whatsappUrl } from '../data/contact.js';
+import AddressLink from './AddressLink.jsx';
 import Gallery from './Gallery.jsx';
 import { homeAnchor } from '../data/faq.js';
 
@@ -60,7 +61,7 @@ export default function Apartments() {
               </div>
               <h3>{h.name}</h3>
               <p>
-                {h.address}
+                <AddressLink address={h.address} />
                 <br />
                 {t(`homes.${h.id}.description`)}
               </p>
