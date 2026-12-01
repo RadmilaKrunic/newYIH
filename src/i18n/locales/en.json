@@ -219,8 +219,20 @@
       "facts": "Up to 5 guests · 4th floor with lift"
     },
     "vatican": {
-      "description": "Two bedrooms, each with a double bed, and a sofa bed. Ideal for families and small groups who want two separate bedrooms in the Prati neighbourhood, with the Vatican close by.",
-      "facts": "Up to 6 guests · 4th floor with lift"
+      "title": "Vatican Design Apartment",
+      "description": "Vatican Design Apartment is a brand-new apartment in Rome’s Vatican area, within easy reach of St Peter’s Square, St Peter’s Basilica and the Vatican Museums. The entire apartment is reserved for your group, making it a comfortable base for families and friends travelling together.",
+      "paragraphs": [
+        "Vatican area, Rome · 2 double bedrooms · 2 bathrooms · Up to 7 guests · Entire apartment",
+        "Vatican Design Apartment is a brand-new apartment in Rome’s Vatican area, within easy reach of St Peter’s Square, St Peter’s Basilica and the Vatican Museums. The entire apartment is reserved for your group, making it a comfortable base for families and friends travelling together.",
+        "There are two bedrooms, each with a double bed, a living room with a sofa bed, an additional single bed and two bathrooms. The apartment has Wi-Fi and ducted air conditioning.",
+        "### Access",
+        "The apartment is on the fourth floor, with all rooms on one level. This layout is convenient for families and guests with reduced mobility. If you use a wheelchair, please contact us before booking so we can check the access route with you.",
+        "### Parking",
+        "Parking is available in the building’s shared parking area, subject to availability. You can also look for street parking or use the paid garage next door.",
+        "### Housekeeping",
+        "The apartment is cleaned between stays. Additional housekeeping, including daily cleaning, can be arranged on request for an extra charge."
+      ],
+      "facts": "Up to 7 guests · 4th floor with lift"
     },
     "gabriella": {
       "description": "One bedroom with a double bed and a living room with a sofa bed. Ideal for couples and families who want to stay on Via degli Ibernesi and enjoy the Monti neighbourhood.",

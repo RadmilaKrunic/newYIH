@@ -219,8 +219,20 @@
       "facts": "Fino a 5 ospiti · 4° piano con ascensore"
     },
     "vatican": {
-      "description": "Due camere da letto, ciascuna con letto matrimoniale, e un divano letto. Una soluzione per famiglie e piccoli gruppi che desiderano due camere separate nel quartiere Prati, per un soggiorno dedicato anche alla scoperta del Vaticano.",
-      "facts": "Fino a 6 ospiti · 4° piano con ascensore"
+      "title": "Vatican Design Apartment",
+      "description": "Vatican Design Apartment è un appartamento nuovissimo nella zona del Vaticano, in una posizione comoda per raggiungere Piazza San Pietro, la Basilica e i Musei Vaticani. È interamente riservato agli ospiti ed è ideale per famiglie e gruppi.",
+      "paragraphs": [
+        "Zona Vaticano, Roma · 2 camere matrimoniali · 2 bagni · Fino a 7 ospiti · Intero appartamento",
+        "Vatican Design Apartment è un appartamento nuovissimo nella zona del Vaticano, in una posizione comoda per raggiungere Piazza San Pietro, la Basilica e i Musei Vaticani. È interamente riservato agli ospiti ed è ideale per famiglie e gruppi.",
+        "L’appartamento dispone di due camere da letto, ciascuna con letto matrimoniale, un soggiorno con divano letto, un letto singolo e due bagni. È dotato di Wi-Fi e aria condizionata canalizzata.",
+        "### Accesso",
+        "Situato al quarto piano, l’appartamento si sviluppa interamente su un unico livello, una disposizione comoda per le famiglie e per gli ospiti con mobilità ridotta. Chi utilizza una sedia a rotelle può contattarci prima della prenotazione per verificare il percorso d’accesso in base alle proprie esigenze.",
+        "### Parcheggio",
+        "È possibile parcheggiare nell’area condominiale se ci sono posti liberi. In alternativa, si può cercare posto in strada oppure utilizzare il garage a pagamento accanto al palazzo.",
+        "### Pulizie",
+        "L’appartamento viene pulito tra un soggiorno e l’altro. Su richiesta, è possibile prenotare pulizie extra durante il soggiorno, anche tutti i giorni, con un supplemento."
+      ],
+      "facts": "Fino a 7 ospiti · 4° piano con ascensore"
     },
     "gabriella": {
       "description": "Una camera con letto matrimoniale e un soggiorno con divano letto. Una soluzione per coppie e famiglie che desiderano soggiornare in Via degli Ibernesi e vivere la zona di Monti.",
