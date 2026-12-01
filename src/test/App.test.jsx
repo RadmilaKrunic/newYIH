@@ -78,6 +78,17 @@ describe('App', () => {
     expect(within(dialog).queryByText(/^### /)).toBeNull();
   });
 
+  it('links each apartment address to Google Maps in a new tab', async () => {
+    await i18n.changeLanguage('en');
+    renderApp('/en/');
+    const grid = document.getElementById('properties');
+    const links = within(grid).getAllByRole('link', { name: /in Google Maps \(new tab\)$/ });
+    expect(links).toHaveLength(apartments.length);
+    expect(links[0]).toHaveTextContent('Via del Tritone 53');
+    expect(links[0]).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
+    expect(links[0]).toHaveAttribute('target', '_blank');
+  });
+
   it('builds the WhatsApp request in the current language', async () => {
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     renderApp('/en/');

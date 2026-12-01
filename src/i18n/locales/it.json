@@ -80,6 +80,7 @@
     "where": "Dove si trova",
     "showMap": "Mostra la mappa",
     "openMaps": "Apri in Google Maps ↗",
+    "addressLink": "Apri {{address}} in Google Maps (nuova scheda)",
     "mapTitle": "Mappa di {{address}} a Roma",
     "tailored": "Il soggiorno, su misura",
     "tailoredText": "Prima dell’arrivo ti aiutiamo a scegliere la disposizione dei letti adatta al tuo gruppo. Su richiesta, possiamo prenotare tramite i nostri partner transfer privati, tour con guida, fotografo e babysitter, secondo disponibilità. Costi e condizioni vengono confermati prima della prenotazione.",

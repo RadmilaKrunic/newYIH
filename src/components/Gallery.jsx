@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mapEmbedUrl, mapUrl } from '../data/apartments.js';
 import { whatsappUrl } from '../data/contact.js';
+import AddressLink from './AddressLink.jsx';
 
 function Photo({ photo, alt }) {
   if (!photo.crop) return <img loading="lazy" src={photo.src} alt={alt} />;
@@ -36,12 +37,14 @@ export default function Gallery({ home, onClose }) {
       </button>
       <h2 id="gallery-title">{title}</h2>
       <p>
-        {address} · {t('apartments.city')}
+        <AddressLink address={address} /> · {t('apartments.city')}
       </p>
       <div className="property-facts">
         <div className="eyebrow">{t('apartments.detailEyebrow')}</div>
         <h3>{t('apartments.spaces')}</h3>
-        <p>{address}</p>
+        <p>
+          <AddressLink address={address} />
+        </p>
         <p>
           <strong>{t(`homes.${id}.facts`)}</strong>
         </p>
