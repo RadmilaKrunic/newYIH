@@ -68,6 +68,16 @@ describe('App', () => {
     expect(within(document.querySelector('dialog')).getByRole('heading', { name: 'Appartamento Chloè – A pochi passi da Fontana di Trevi' })).toBeInTheDocument();
   });
 
+  it('shows sub-headings inside a home description', async () => {
+    await i18n.changeLanguage('it');
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Apri le foto di Spagna Suite · Babuino 164' }));
+    await new Promise((r) => setTimeout(r, 20));
+    const dialog = document.querySelector('dialog');
+    expect(within(dialog).getByRole('heading', { level: 4, name: 'Spazio, eleganza e comfort' })).toBeInTheDocument();
+    expect(within(dialog).queryByText(/^### /)).toBeNull();
+  });
+
   it('builds the WhatsApp request in the current language', async () => {
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     renderApp('/en/');
