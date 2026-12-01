@@ -205,7 +205,17 @@
       "facts": "Fino a 14 ospiti · 1° piano con ascensore"
     },
     "barberini": {
-      "description": "Una camera con letto matrimoniale, salone con divano letto e letto singolo, cucina e un bagno. Una casa per coppie e famiglie in Via Emilia, nella zona di Via Veneto e Barberini.",
+      "title": "Barberini Suite Emilia",
+      "description": "Nel cuore di Roma, a pochi passi da Via Vittorio Veneto, simbolo della Dolce Vita romana, Barberini Suite Emilia è un appartamento luminoso e silenzioso, in un contesto tranquillo e sicuro.",
+      "paragraphs": [
+        "Via Emilia 47, Roma · 1 camera matrimoniale · 1 letto singolo · 1 divano letto · Fino a 5 ospiti · Intero appartamento",
+        "Nel cuore di Roma, a pochi passi da Via Vittorio Veneto, simbolo della Dolce Vita romana, Barberini Suite Emilia è un appartamento luminoso e silenzioso, in un contesto tranquillo e sicuro.",
+        "L’appartamento dispone di una camera con letto matrimoniale, un letto singolo, un soggiorno con divano letto, un angolo cottura e un bagno. Si trova al quarto piano con ascensore ed è interamente riservato agli ospiti. L’ascensore facilita l’accesso alle famiglie con passeggino e agli ospiti con mobilità ridotta. Per chi usa una sedia a rotelle, possiamo verificare in anticipo le dimensioni dell’ascensore e il percorso d’accesso.",
+        "### Roma a pochi passi",
+        "Piazza di Spagna, la Fontana di Trevi, Villa Borghese e Piazza Barberini sono facilmente raggiungibili a piedi. Le vicine fermate della metropolitana Barberini e Spagna permettono di raggiungere comodamente le altre zone della città.",
+        "### Due appartamenti per famiglie numerose e gruppi",
+        "Accanto a Barberini Suite Emilia si trova un secondo appartamento che ospita fino a 13 persone. In base alla disponibilità, è possibile prenotarli entrambi per soggiornare vicini, con spazio per fino a 18 ospiti complessivi."
+      ],
       "facts": "Fino a 5 ospiti · 4° piano con ascensore"
     },
     "vatican": {
