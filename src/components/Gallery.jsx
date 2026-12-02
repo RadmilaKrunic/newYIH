@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mapEmbedUrl, mapUrl } from '../data/apartments.js';
 import { whatsappUrl } from '../data/contact.js';
+import AddressLink from './AddressLink.jsx';
 
 function Photo({ photo, alt }) {
   if (!photo.crop) return <img loading="lazy" src={photo.src} alt={alt} />;
@@ -22,32 +23,41 @@ export default function Gallery({ home, onClose }) {
   const title = i18n.exists(`homes.${id}.title`) ? t(`homes.${id}.title`) : home.title;
   const paragraphs = i18n.exists(`homes.${id}.paragraphs`) ? t(`homes.${id}.paragraphs`, { returnObjects: true }) : [t(`homes.${id}.description`)];
 
+  // The dialog is rendered `open`, so an apartment's prerendered page shows its
+  // details as plain HTML before any JavaScript runs. Here it becomes a real modal
+  // (backdrop, focus, Esc); removing `open` first does not fire a close event.
   // No cleanup that closes the dialog: React's StrictMode runs effects twice in
   // development, and closing here fired onClose and shut the modal right after it opened.
   // Unmounting removes the dialog from the page, which closes it anyway.
-  useEffect(() => {
-    if (!ref.current.open) ref.current.showModal();
+  const modal = useRef(false);
+  useLayoutEffect(() => {
+    if (modal.current) return;
+    modal.current = true;
+    const dialog = ref.current;
+    if (dialog.open) dialog.removeAttribute('open');
+    dialog.showModal();
   }, []);
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="gallery-title">
+    <dialog ref={ref} open onClose={onClose} aria-labelledby="gallery-title">
       <button type="button" className="btn" onClick={() => ref.current.close()}>
         {t('apartments.close')}
       </button>
       <h2 id="gallery-title">{title}</h2>
       <p>
-        {address} · {t('apartments.city')}
+        <AddressLink address={address} /> · {t('apartments.city')}
       </p>
       <div className="property-facts">
         <div className="eyebrow">{t('apartments.detailEyebrow')}</div>
         <h3>{t('apartments.spaces')}</h3>
-        <p>{address}</p>
+        <p>
+          <AddressLink address={address} />
+        </p>
         <p>
           <strong>{t(`homes.${id}.facts`)}</strong>
         </p>
-        {paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
+        {/* A paragraph starting with "### " is a sub-heading inside the home's text. */}
+        {paragraphs.map((p) => (p.startsWith('### ') ? <h4 key={p}>{p.slice(4)}</h4> : <p key={p}>{p}</p>))}
         {address.includes('Tritone') && <p className="access-note">{t('apartments.accessNote')}</p>}
         <div className="location-block">
           <h3>{t('apartments.where')}</h3>

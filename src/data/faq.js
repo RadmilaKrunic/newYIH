@@ -17,5 +17,5 @@ export function answerParts(answer) {
 /** Answer without link markup, for structured data. */
 export const answerText = (answer) => answer.replace(LINK, '$1');
 
-/** Element id of an apartment card; `/#casa-<id>` opens that apartment's details. */
+/** Element id of an apartment card. Old `/#casa-<id>` links are redirected to the apartment's own address. */
 export const homeAnchor = (id) => `casa-${id}`;

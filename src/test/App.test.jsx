@@ -1,12 +1,24 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import i18n from '../i18n/index.js';
 import App from '../App.jsx';
 import { apartments } from '../data/apartments.js';
 import { photosFor } from '../data/photos.js';
 import { resetSiteConfig } from '../siteConfig.js';
+
+// Shows the router's current path, and offers a browser-style Back button, to tests.
+const router = {};
+function RouterProbe() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    router.navigate = navigate;
+  }, [navigate]);
+  return <output data-testid="path">{pathname}</output>;
+}
+const currentPath = () => screen.getByTestId('path').textContent;
 
 // StrictMode, as in src/main.jsx, so double-run effects behave as in development.
 const renderApp = (path = '/') =>
@@ -14,6 +26,7 @@ const renderApp = (path = '/') =>
     <StrictMode>
       <MemoryRouter initialEntries={[path]}>
         <App />
+        <RouterProbe />
       </MemoryRouter>
     </StrictMode>,
   );
@@ -43,7 +56,7 @@ describe('App', () => {
   it('opens the apartment details with all photos and the map, and closes', async () => {
     await i18n.changeLanguage('it');
     renderApp();
-    fireEvent.click(screen.getAllByRole('button', { name: 'Scopri la casa e tutte le foto ↗' })[0]);
+    fireEvent.click(screen.getAllByRole('link', { name: 'Scopri la casa e tutte le foto ↗' })[0]);
     const dialog = document.querySelector('dialog');
     await new Promise((r) => setTimeout(r, 20));
     expect(document.querySelector('dialog')).toBe(dialog);
@@ -62,10 +75,31 @@ describe('App', () => {
   it('opens the details from the card photo too', async () => {
     await i18n.changeLanguage('it');
     renderApp();
-    fireEvent.click(screen.getByRole('button', { name: 'Apri le foto di Chloè' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Apri le foto di Chloè' }));
     await new Promise((r) => setTimeout(r, 20));
     expect(document.querySelector('dialog[open]')).not.toBeNull();
     expect(within(document.querySelector('dialog')).getByRole('heading', { name: 'Appartamento Chloè – A pochi passi da Fontana di Trevi' })).toBeInTheDocument();
+  });
+
+  it('shows sub-headings inside a home description', async () => {
+    await i18n.changeLanguage('it');
+    renderApp();
+    fireEvent.click(screen.getByRole('link', { name: 'Apri le foto di Spagna Suite · Babuino 164' }));
+    await new Promise((r) => setTimeout(r, 20));
+    const dialog = document.querySelector('dialog');
+    expect(within(dialog).getByRole('heading', { level: 4, name: 'Spazio, eleganza e comfort' })).toBeInTheDocument();
+    expect(within(dialog).queryByText(/^### /)).toBeNull();
+  });
+
+  it('links each apartment address to Google Maps in a new tab', async () => {
+    await i18n.changeLanguage('en');
+    renderApp('/en/');
+    const grid = document.getElementById('properties');
+    const links = within(grid).getAllByRole('link', { name: /in Google Maps \(new tab\)$/ });
+    expect(links).toHaveLength(apartments.length);
+    expect(links[0]).toHaveTextContent('Via del Tritone 53');
+    expect(links[0]).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
+    expect(links[0]).toHaveAttribute('target', '_blank');
   });
 
   it('builds the WhatsApp request in the current language', async () => {
@@ -153,8 +187,59 @@ describe('App', () => {
     renderApp('/en/faq/');
     fireEvent.click(await screen.findByRole('button', { name: /I use a wheelchair/ }));
     expect(screen.getAllByRole('link', { name: 'Ask us on WhatsApp ↗' })[0]).toHaveAttribute('href', expect.stringContaining('wa.me'));
+    expect(screen.getByRole('link', { name: 'Noah' })).toHaveAttribute('href', '/en/apartments/noah/');
     fireEvent.click(screen.getByRole('link', { name: 'Noah' }));
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(within(screen.getByRole('dialog')).getByRole('heading', { name: /Noah/ })).toBeInTheDocument();
+  });
+
+  it('gives each apartment its own address: a card click opens it, Back closes it', async () => {
+    await i18n.changeLanguage('en');
+    renderApp('/en/');
+    const open = screen.getAllByRole('link', { name: 'See the home and all photos ↗' })[0];
+    expect(open).toHaveAttribute('href', '/en/apartments/noah/');
+    fireEvent.click(open);
+    expect(currentPath()).toBe('/en/apartments/noah/');
+    expect(await screen.findByRole('dialog')).toHaveAttribute('open');
+    expect(document.title).toBe('Noah Apartment – Just Steps from the Trevi Fountain | Your Italian Holidays');
+    expect(document.querySelector('link[rel="canonical"]').href).toBe('https://www.youritalianholidays.com/en/apartments/noah/');
+    expect(screen.getByRole('link', { name: 'IT' })).toHaveAttribute('href', '/appartamenti/noah/');
+    act(() => router.navigate(-1));
+    expect(currentPath()).toBe('/en/');
+    expect(document.querySelector('dialog')).toBeNull();
+    expect(document.title).toBe('Your Italian Holidays | Holiday apartments in central Rome');
+  });
+
+  it('closing a popup opened from a card goes back to the list', async () => {
+    await i18n.changeLanguage('it');
+    renderApp('/');
+    fireEvent.click(screen.getByRole('link', { name: 'Apri le foto di Chloè' }));
+    expect(currentPath()).toBe('/appartamenti/chloe/');
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Chiudi ✕' }));
+    await waitFor(() => expect(currentPath()).toBe('/'));
+    expect(document.querySelector('dialog')).toBeNull();
+  });
+
+  it('opens the popup when an apartment address is loaded directly, and closes to the home page', async () => {
+    renderApp('/appartamenti/domus-maya/');
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.open).toBe(true);
+    expect(within(dialog).getByRole('heading', { level: 2 })).toHaveTextContent('Quattro Cantoni');
+    expect(document.documentElement.lang).toBe('it');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Chiudi ✕' }));
+    await waitFor(() => expect(currentPath()).toBe('/'));
+    expect(document.querySelector('dialog')).toBeNull();
+  });
+
+  it('moves old #casa- links to the apartment address', async () => {
+    renderApp('/en/#casa-vatican');
+    await waitFor(() => expect(currentPath()).toBe('/en/apartments/vaticano-prati/'));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('shows the home page without a popup for an unknown apartment', async () => {
+    renderApp('/en/apartments/nope/');
+    expect(await screen.findByText("I'm Brunilda.", { exact: false })).toBeInTheDocument();
+    expect(document.querySelector('dialog')).toBeNull();
   });
 });

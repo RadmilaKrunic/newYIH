@@ -80,6 +80,7 @@
     "where": "Where it is",
     "showMap": "Show the map",
     "openMaps": "Open in Google Maps ↗",
+    "addressLink": "Open {{address}} in Google Maps (new tab)",
     "mapTitle": "Map of {{address}}, Rome",
     "tailored": "Your stay, made to measure",
     "tailoredText": "Before you arrive we help you choose the bed arrangement that suits your group. On request, through our partners we can book private transfers, guided tours, a photographer and babysitters, subject to availability. Prices and conditions are confirmed before you book.",
@@ -158,31 +159,104 @@
       "facts": "Up to 8 guests · 4th floor with lift"
     },
     "babuino72": {
-      "description": "Three bedrooms, each with a double bed, and a living room with a sofa bed. Ideal for families and groups who want several separate bedrooms on Via del Babuino, near Piazza di Spagna.",
+      "title": "Spagna Suite – Between the Spanish Steps and Piazza del Popolo",
+      "description": "In the heart of Rome, at Via del Babuino 72, Spagna Suite is ideal for larger families and groups of friends wishing to stay together on one of the historic centre’s most charming streets.",
+      "paragraphs": [
+        "In the heart of Rome, at Via del Babuino 72, Spagna Suite is ideal for larger families and groups of friends wishing to stay together on one of the historic centre’s most charming streets.",
+        "Located on the second floor with lift access, the apartment is entirely on one level and accommodates up to 8 guests. It features three bedrooms, each with a double bed; one bedroom also includes a sofa bed for two people. A kitchen and one bathroom complete the apartment, which is exclusively yours throughout your stay.",
+        "Wi-Fi and air conditioning in all bedrooms ensure a comfortable stay.",
+        "Set between the Spanish Steps and Piazza del Popolo, the apartment is perfectly located for exploring Rome on foot. Step outside to stroll along Via del Babuino, among boutiques, art galleries and cafés, with Trinità dei Monti, Via Margutta and Via del Corso, Rome’s famous shopping street, all within easy walking distance.",
+        "The lift is very small and cannot accommodate an open wheelchair. It is therefore unsuitable for guests who need to remain seated in their wheelchair while using it. Guests who can travel with their wheelchair folded should contact us before booking so we can check the dimensions and access arrangements together.",
+        "A welcoming place to return to after exploring Rome, perfect for sharing a holiday with family or friends while enjoying the comfort of three separate bedrooms."
+      ],
       "facts": "Up to 8 guests · 2nd floor with lift"
     },
     "babuino164": {
-      "description": "One bedroom with a double bed, two living rooms each with a double sofa bed, and one bathroom. Three rooms can be used for sleeping, with one separate bedroom. Located near Piazza di Spagna.",
-      "facts": "Up to 6 guests · 4th floor with lift"
+      "title": "New Opening – Spagna Suite, Rome",
+      "description": "Just 100 metres from Piazza di Spagna, in one of Rome’s most exclusive neighbourhoods",
+      "paragraphs": [
+        "Just 100 metres from Piazza di Spagna, in one of Rome’s most exclusive neighbourhoods",
+        "80 m² · 1 bedroom with a queen-size bed · 2 double sofa beds · Up to 6 guests · Entire apartment",
+        "This elegant, light-filled apartment is on Via del Babuino, just steps from Piazza di Spagna and Via dei Condotti. Rome’s designer boutiques and some of its best-known sights are right on your doorstep.",
+        "### Space, style and comfort",
+        "The apartment features a bedroom with a queen-size bed, a spacious living room with two double sofa beds, a separate fully equipped kitchen and a bathroom with a shower and a window.",
+        "Parquet flooring, air conditioning, complimentary Wi-Fi and a laundry area with a washing machine and dryer make it easy to settle in.",
+        "### A quiet retreat in central Rome",
+        "The apartment faces the interior of the building, offering peace and privacy after a day exploring the city.",
+        "### Explore Rome on foot",
+        "Piazza di Spagna, Via dei Condotti, the Trevi Fountain and Piazza del Popolo are all within walking distance. Nearby Spagna metro station makes it easy to explore the rest of Rome.",
+        "### The entire apartment is yours",
+        "The apartment is on the third floor of a historic building with a lift. Access also involves a few steps. Guests have exclusive use of the entire apartment throughout their stay.",
+        "Ideal for couples, families and small groups of up to six guests."
+      ],
+      "facts": "Up to 6 guests · 3rd floor with lift"
     },
     "veneto": {
-      "description": "Five bedrooms, each with a double bed, three extra single beds and a living room with a sofa bed. The home has a kitchen and three full bathrooms. Air conditioning, windows onto Via Lombardia and a small balcony over the street. The building has a daytime concierge and automatic entry. Ideal for large families and groups who need several bedrooms and bathrooms, right next to Via Veneto.",
-      "facts": "12–15 guests · 1st floor with lift"
+      "title": "Luxury Apartment Via Veneto – Rome",
+      "description": "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, this spacious, fully renovated apartment combines elegant interiors with new furnishings and modern comforts.",
+      "paragraphs": [
+        "5 bedrooms · 3 bathrooms · Up to 14 guests · Entire apartment",
+        "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, this spacious, fully renovated apartment combines elegant interiors with new furnishings and modern comforts.",
+        "The apartment features five bedrooms, including two spacious triple rooms of over 20 m² each, a bright living area with a fully equipped kitchen, three modern bathrooms with showers, and a laundry area with a washing machine and dryer. The private balcony offers views of Via Vittorio Veneto.",
+        "Complimentary high-speed Wi-Fi, air conditioning, linens, slippers and toiletries are included.",
+        "Piazza di Spagna, the Trevi Fountain, Villa Borghese and Piazza Barberini are all within walking distance. Spagna and Barberini metro stations are also just a few minutes away.",
+        "The apartment is on the first floor of an elegant building with a lift and concierge service. Guests have exclusive use of the entire apartment, making it ideal for families and groups of up to 14.",
+        "CIN: IT058091C2W3YSQHXX"
+      ],
+      "facts": "Up to 14 guests · 1st floor with lift"
     },
     "barberini": {
-      "description": "One bedroom with a double bed, a living room with a sofa bed and a single bed, a kitchen and one bathroom. A home for couples and families on Via Emilia, in the Via Veneto and Barberini area.",
+      "title": "Barberini Suite Emilia",
+      "description": "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, Barberini Suite Emilia is a bright, quiet apartment in a peaceful and safe setting in the heart of Rome.",
+      "paragraphs": [
+        "Via Emilia 47, Rome · 1 double bedroom · 1 single bed · 1 sofa bed · Up to 5 guests · Entire apartment",
+        "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, Barberini Suite Emilia is a bright, quiet apartment in a peaceful and safe setting in the heart of Rome.",
+        "The apartment features a bedroom with a double bed, a single bed, a living room with a sofa bed, a kitchenette and a bathroom. It is on the fourth floor of a building with a lift, and guests have exclusive use of the entire apartment. The lift makes access easier for families with pushchairs and guests with reduced mobility. If you use a wheelchair, we can check the lift dimensions and the access route in advance.",
+        "### Explore Rome on foot",
+        "Piazza di Spagna, the Trevi Fountain, Villa Borghese and Piazza Barberini are all within walking distance. The nearby Barberini and Spagna metro stations make it easy to explore the rest of the city.",
+        "### Two apartments for larger families and groups",
+        "The apartment next door accommodates up to 13 guests. Subject to availability, you can book both apartments and stay next to each other, with room for up to 18 guests in total."
+      ],
       "facts": "Up to 5 guests · 4th floor with lift"
     },
     "vatican": {
-      "description": "Two bedrooms, each with a double bed, and a sofa bed. Ideal for families and small groups who want two separate bedrooms in the Prati neighbourhood, with the Vatican close by.",
-      "facts": "Up to 6 guests · 4th floor with lift"
+      "title": "Vatican Design Apartment",
+      "description": "Vatican Design Apartment is a brand-new apartment in Rome’s Vatican area, within easy reach of St Peter’s Square, St Peter’s Basilica and the Vatican Museums. The entire apartment is reserved for your group, making it a comfortable base for families and friends travelling together.",
+      "paragraphs": [
+        "Vatican area, Rome · 2 double bedrooms · 2 bathrooms · Up to 7 guests · Entire apartment",
+        "Vatican Design Apartment is a brand-new apartment in Rome’s Vatican area, within easy reach of St Peter’s Square, St Peter’s Basilica and the Vatican Museums. The entire apartment is reserved for your group, making it a comfortable base for families and friends travelling together.",
+        "There are two bedrooms, each with a double bed, a living room with a sofa bed, an additional single bed and two bathrooms. The apartment has Wi-Fi and ducted air conditioning.",
+        "### Access",
+        "The apartment is on the fourth floor, with all rooms on one level. This layout is convenient for families and guests with reduced mobility. If you use a wheelchair, please contact us before booking so we can check the access route with you.",
+        "### Parking",
+        "Parking is available in the building’s shared parking area, subject to availability. You can also look for street parking or use the paid garage next door.",
+        "### Housekeeping",
+        "The apartment is cleaned between stays. Additional housekeeping, including daily cleaning, can be arranged on request for an extra charge."
+      ],
+      "facts": "Up to 7 guests · 4th floor with lift"
     },
     "gabriella": {
-      "description": "One bedroom with a double bed and a living room with a sofa bed. Ideal for couples and families who want to stay on Via degli Ibernesi and enjoy the Monti neighbourhood.",
-      "facts": "Up to 4 guests · 1st floor with lift"
+      "title": "Ibernesi – Rome",
+      "description": "In the heart of Rome’s Monti neighbourhood, a short walk from the Imperial Forums and the Colosseum, Ibernesi is a quiet, welcoming apartment. It’s a convenient base for exploring Rome on foot and a peaceful place to unwind afterwards.",
+      "paragraphs": [
+        "Via degli Ibernesi 7 · 1 double bedroom · Living room with sofa bed · 1 bathroom · Small terrace · Up to 4 guests",
+        "In the heart of Rome’s Monti neighbourhood, a short walk from the Imperial Forums and the Colosseum, Ibernesi is a quiet, welcoming apartment. It’s a convenient base for exploring Rome on foot and a peaceful place to unwind afterwards.",
+        "The apartment has a bedroom with a double bed, a living room with a sofa bed and one bathroom. The small terrace is a lovely spot for a morning coffee or a break outdoors after a day of sightseeing.",
+        "The apartment is on the ground floor, with all rooms on one level. Ground-floor access makes coming and going easy for families with pushchairs.",
+        "You’ll have the entire apartment to yourselves, with room for up to four guests."
+      ],
+      "facts": "Up to 4 guests · Ground floor"
     },
     "maya": {
-      "description": "Two bedrooms, a living room, a kitchen, one bathroom and a small terrace. A home at Via dei Quattro Cantoni 6, in the Monti and Colosseum area, for guests who want separate rooms and some outdoor space. Contact us for the bed arrangement that best suits your group.",
+      "title": "Quattro Cantoni – Rome",
+      "description": "In the heart of Rome’s Monti neighbourhood, just a short walk from the Basilica of Santa Maria Maggiore and the Colosseum, Quattro Cantoni is a welcoming base for exploring the city on foot.",
+      "paragraphs": [
+        "Via dei Quattro Cantoni 6 · 2 bedrooms · 1 bathroom · Living room · Small terrace · Entire apartment",
+        "In the heart of Rome’s Monti neighbourhood, just a short walk from the Basilica of Santa Maria Maggiore and the Colosseum, Quattro Cantoni is a welcoming base for exploring the city on foot.",
+        "The apartment has two bedrooms, one bathroom, a living room and air conditioning. The charming little terrace is a lovely spot for a morning coffee or a quiet break after a day of sightseeing.",
+        "The apartment is on the first floor of a building with a lift, making access easier for families with pushchairs and guests with reduced mobility. If you use a wheelchair, please contact us before booking so we can check the lift dimensions and access route with you.",
+        "You’ll have the entire apartment to yourselves, whether you’re travelling as a family, with friends or as couples."
+      ],
       "facts": "Up to 5 guests · 1st floor with lift"
     }
   },

@@ -14,7 +14,7 @@ const template = await readFile(join(dist, 'index.html'), 'utf8');
 
 const pages = [];
 for (const route of routes) {
-  const { html, head, lang, seo } = await render(route.path, route.page);
+  const { html, head, lang, seo } = await render(route.path, route.page, route.apartmentId);
   const out = template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace('<!--app-head-->', head)
