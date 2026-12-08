@@ -242,4 +242,23 @@ describe('App', () => {
     expect(await screen.findByText("I'm Brunilda.", { exact: false })).toBeInTheDocument();
     expect(document.querySelector('dialog')).toBeNull();
   });
+
+  it('opens and closes the mobile menu', async () => {
+    await i18n.changeLanguage('en');
+    renderApp('/en/');
+    const toggle = screen.getByRole('button', { name: 'Open menu' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveAttribute('aria-controls', 'site-nav');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(toggle).toHaveAccessibleName('Close menu');
+    expect(document.getElementById('site-nav')).toHaveClass('open');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+    fireEvent.click(toggle);
+    fireEvent.click(within(document.getElementById('site-nav')).getByRole('link', { name: 'FAQ' }));
+    expect(currentPath()).toBe('/en/faq/');
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
+  });
 });
