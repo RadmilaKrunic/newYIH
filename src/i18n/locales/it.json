@@ -12,7 +12,10 @@
     "services": "Servizi & esperienze",
     "about": "Chi siamo",
     "faq": "Domande frequenti",
-    "language": "Lingua"
+    "language": "Lingua",
+    "menu": "Menu",
+    "menuOpen": "Apri il menu",
+    "menuClose": "Chiudi il menu"
   },
   "hero": {
     "eyebrow": "Your Italian Holidays · Roma",
