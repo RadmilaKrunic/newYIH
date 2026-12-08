@@ -76,7 +76,6 @@
     "close": "Close ✕",
     "detailEyebrow": "Your home, in detail",
     "spaces": "Rooms and comfort",
-    "accessNote": "The building has a lift. For the Via del Tritone apartments, please contact us before booking to check the lift's status: a fault has been reported.",
     "where": "Where it is",
     "showMap": "Show the map",
     "openMaps": "Open in Google Maps ↗",
@@ -93,12 +92,12 @@
       "description": "In the heart of Rome, at Via del Tritone 53, Noah Apartment welcomes families and groups of friends to an ideal base for exploring the city. Located on the first floor with lift access, next to La Rinascente department store, it overlooks Via del Tritone, opposite Via della Stamperia, just steps from the Trevi Fountain.",
       "paragraphs": [
         "In the heart of Rome, at Via del Tritone 53, Noah Apartment welcomes families and groups of friends to an ideal base for exploring the city. Located on the first floor with lift access, next to La Rinascente department store, it overlooks Via del Tritone, opposite Via della Stamperia, just steps from the Trevi Fountain.",
-        "Recently renovated, the apartment features two bedrooms, each with a double bed, a living area with a kitchenette and sofa bed, and one bathroom. Up to two additional single beds can be provided upon request, accommodating a maximum of 8 guests.",
+        "Recently renovated, the apartment features two bedrooms, each with a double bed, a living area with a kitchenette and a double sofa bed, a single bed and one bathroom, accommodating up to 8 guests.",
         "Air conditioning, Wi-Fi, double-glazed windows and shutters provide comfort and tranquillity in Rome’s lively city centre. For guests’ security, cameras are located exclusively in the shared corridor outside the apartment.",
         "The apartment is entirely on one level, with no internal steps, making it particularly convenient for families with children and guests with reduced mobility. Wheelchair users are welcome to contact us so we can check the lift and access dimensions together.",
         "From here, you can explore Rome’s historic centre on foot: the Trevi Fountain, Pantheon, Piazza di Pietra and Spanish Steps are all within easy walking distance, with shops, restaurants and cafés along the way.",
         "A paid luggage storage service is available in a shop downstairs, convenient before check-in or after check-out. We manage several apartments on the same street and offer 24-hour assistance throughout your stay.",
-        "Travelling with extended family or a group of friends? We manage around seven apartments in the same building, allowing everyone to stay close while enjoying their own space and privacy."
+        "Travelling with extended family or a group of friends? We manage five apartments in the same building (Noah, Chloè, Trevi Luxury, Casa Linda and Deluxe), allowing everyone to stay close while enjoying their own space and privacy."
       ],
       "facts": "Up to 8 guests · 1st floor with lift"
     },
@@ -112,35 +111,35 @@
         "The apartment is entirely on one level, with no internal steps, making it particularly convenient for families with children and guests with reduced mobility. Wheelchair users are welcome to contact us so we can check the lift and access dimensions together.",
         "The location is perfect for exploring Rome’s historic centre on foot: the Trevi Fountain, Pantheon, Piazza di Pietra and Spanish Steps are all within easy walking distance. Via del Corso, Rome’s famous shopping street, is just a short stroll away, while La Rinascente is right next to the building. Nearby shops, restaurants and cafés complete the experience of staying in the heart of the city.",
         "A paid luggage storage service is available in a shop downstairs, convenient before check-in or after check-out. We manage several apartments on the same street and offer 24-hour assistance throughout your stay.",
-        "Travelling with extended family or a group of friends? We manage around seven apartments in the same building, allowing everyone to stay close while enjoying their own space and privacy."
+        "Travelling with extended family or a group of friends? We manage five apartments in the same building (Noah, Chloè, Trevi Luxury, Casa Linda and Deluxe), allowing everyone to stay close while enjoying their own space and privacy."
       ],
       "facts": "Up to 5 guests · 1st floor with lift"
     },
     "luxury": {
-      "title": "Casa Luxury – Just Steps from the Trevi Fountain",
-      "description": "In the heart of Rome, at Via del Tritone 53, Casa Luxury welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the first floor with lift access, next to La Rinascente department store, it overlooks Via del Tritone, opposite Via della Stamperia, just steps from the Trevi Fountain.",
+      "title": "Trevi Luxury – Just Steps from the Trevi Fountain",
+      "description": "In the heart of Rome, at Via del Tritone 53, Trevi Luxury welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the first floor with lift access, next to La Rinascente department store and just steps from the Trevi Fountain, it is the only apartment in the building that overlooks the inner courtyard, so it is very quiet.",
       "paragraphs": [
-        "In the heart of Rome, at Via del Tritone 53, Casa Luxury welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the first floor with lift access, next to La Rinascente department store, it overlooks Via del Tritone, opposite Via della Stamperia, just steps from the Trevi Fountain.",
+        "In the heart of Rome, at Via del Tritone 53, Trevi Luxury welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the first floor with lift access, next to La Rinascente department store and just steps from the Trevi Fountain, it is the only apartment in the building that overlooks the inner courtyard, so it is very quiet.",
         "Recently renovated, the apartment features one bedroom with a double bed, a living area with a kitchenette and sofa bed, and one bathroom. An additional single bed can be provided upon request, accommodating up to 5 guests.",
         "Air conditioning, Wi-Fi, double-glazed windows and shutters provide comfort and tranquillity in Rome’s lively city centre. For guests’ security, cameras are located exclusively in the shared corridor outside the apartment.",
         "The apartment is entirely on one level, with no internal steps, making it particularly convenient for families with children and guests with reduced mobility. Wheelchair users are welcome to contact us so we can check the lift and access dimensions together.",
         "The location is perfect for exploring Rome’s historic centre on foot: the Trevi Fountain, Pantheon, Piazza di Pietra and Spanish Steps are all within easy walking distance. Via del Corso, Rome’s famous shopping street, is just a short stroll away, while La Rinascente is right next to the building. Nearby shops, restaurants and cafés complete the experience of staying in the heart of the city.",
         "A paid luggage storage service is available in a shop downstairs, convenient before check-in or after check-out. We manage several apartments on the same street and offer 24-hour assistance throughout your stay.",
-        "Travelling with extended family or a group of friends? We manage around seven apartments in the same building, allowing everyone to stay close while enjoying their own space and privacy."
+        "Travelling with extended family or a group of friends? We manage five apartments in the same building (Noah, Chloè, Trevi Luxury, Casa Linda and Deluxe), allowing everyone to stay close while enjoying their own space and privacy."
       ],
       "facts": "Up to 5 guests · 1st floor with lift"
     },
     "linda": {
       "title": "Casa Linda – Just Steps from the Trevi Fountain",
-      "description": "In the heart of Rome, at Via del Tritone 53, Casa Linda welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the second floor with lift access, next to La Rinascente department store, it overlooks Via del Tritone, opposite Via della Stamperia, just steps from the Trevi Fountain.",
+      "description": "In the heart of Rome, at Via del Tritone 53, Casa Linda welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the second floor with lift access, next to La Rinascente department store, just steps from the Trevi Fountain.",
       "paragraphs": [
-        "In the heart of Rome, at Via del Tritone 53, Casa Linda welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the second floor with lift access, next to La Rinascente department store, it overlooks Via del Tritone, opposite Via della Stamperia, just steps from the Trevi Fountain.",
+        "In the heart of Rome, at Via del Tritone 53, Casa Linda welcomes couples, families and small groups of friends to an ideal base for exploring the city. Located on the second floor with lift access, next to La Rinascente department store, just steps from the Trevi Fountain.",
         "Recently renovated, the apartment features one bedroom with a double bed, a living area with a kitchenette and sofa bed, and one bathroom. An additional single bed can be provided upon request, accommodating up to 5 guests.",
         "Air conditioning, Wi-Fi, double-glazed windows and shutters provide comfort and tranquillity in Rome’s lively city centre. For guests’ security, cameras are located exclusively in the shared corridor outside the apartment.",
         "The apartment is entirely on one level, with no internal steps, making it particularly convenient for families with children and guests with reduced mobility. Wheelchair users are welcome to contact us so we can check the lift and access dimensions together.",
         "The location is perfect for exploring Rome’s historic centre on foot: the Trevi Fountain, Pantheon, Piazza di Pietra and Spanish Steps are all within easy walking distance. Via del Corso, Rome’s famous shopping street, is just a short stroll away, while La Rinascente is right next to the building. Nearby shops, restaurants and cafés complete the experience of staying in the heart of the city.",
         "A paid luggage storage service is available in a shop downstairs, convenient before check-in or after check-out. We manage several apartments on the same street and offer 24-hour assistance throughout your stay.",
-        "Travelling with extended family or a group of friends? We manage around seven apartments in the same building, allowing everyone to stay close while enjoying their own space and privacy."
+        "Travelling with extended family or a group of friends? We manage five apartments in the same building (Noah, Chloè, Trevi Luxury, Casa Linda and Deluxe), allowing everyone to stay close while enjoying their own space and privacy."
       ],
       "facts": "Up to 5 guests · 2nd floor with lift"
     },
@@ -154,7 +153,7 @@
         "The apartment is entirely on one level, with no internal steps, making it particularly convenient for families with children and guests with reduced mobility. Wheelchair users are welcome to contact us so we can check the lift and access dimensions together.",
         "The location is perfect for exploring Rome’s historic centre on foot: the Trevi Fountain, Pantheon, Piazza di Pietra and Spanish Steps are all within easy walking distance. Via del Corso, Rome’s famous shopping street, is just a short stroll away, while La Rinascente is right next to the building. Nearby shops, restaurants and cafés complete the experience of staying in the heart of the city.",
         "A paid luggage storage service is available in a shop downstairs, convenient before check-in or after check-out. We manage several apartments on the same street and offer 24-hour assistance throughout your stay.",
-        "Travelling with extended family or a group of friends? We manage around seven apartments in the same building, allowing everyone to stay close while enjoying their own space and privacy."
+        "Travelling with extended family or a group of friends? We manage five apartments in the same building (Noah, Chloè, Trevi Luxury, Casa Linda and Deluxe), allowing everyone to stay close while enjoying their own space and privacy."
       ],
       "facts": "Up to 8 guests · 4th floor with lift"
     },
@@ -197,7 +196,7 @@
       "paragraphs": [
         "5 bedrooms · 3 bathrooms · Up to 14 guests · Entire apartment",
         "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, this spacious, fully renovated apartment combines elegant interiors with new furnishings and modern comforts.",
-        "The apartment features five bedrooms, including two spacious triple rooms of over 20 m² each, a bright living area with a fully equipped kitchen, three modern bathrooms with showers, and a laundry area with a washing machine and dryer. The private balcony offers views of Via Vittorio Veneto.",
+        "The apartment features five bedrooms, three extra beds, a bright living area with a sofa bed and a fully equipped kitchen, three modern bathrooms with showers, and a laundry area with a washing machine and dryer. The private balcony overlooks Via Lombardia.",
         "Complimentary high-speed Wi-Fi, air conditioning, linens, slippers and toiletries are included.",
         "Piazza di Spagna, the Trevi Fountain, Villa Borghese and Piazza Barberini are all within walking distance. Spagna and Barberini metro stations are also just a few minutes away.",
         "The apartment is on the first floor of an elegant building with a lift and concierge service. Guests have exclusive use of the entire apartment, making it ideal for families and groups of up to 14.",
@@ -206,16 +205,14 @@
       "facts": "Up to 14 guests · 1st floor with lift"
     },
     "barberini": {
-      "title": "Barberini Suite Emilia",
-      "description": "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, Barberini Suite Emilia is a bright, quiet apartment in a peaceful and safe setting in the heart of Rome.",
+      "title": "New Suite Barberini",
+      "description": "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, New Suite Barberini is a bright, quiet apartment in a peaceful and safe setting in the heart of Rome.",
       "paragraphs": [
         "Via Emilia 47, Rome · 1 double bedroom · 1 single bed · 1 sofa bed · Up to 5 guests · Entire apartment",
-        "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, Barberini Suite Emilia is a bright, quiet apartment in a peaceful and safe setting in the heart of Rome.",
-        "The apartment features a bedroom with a double bed, a single bed, a living room with a sofa bed, a kitchenette and a bathroom. It is on the fourth floor of a building with a lift, and guests have exclusive use of the entire apartment. The lift makes access easier for families with pushchairs and guests with reduced mobility. If you use a wheelchair, we can check the lift dimensions and the access route in advance.",
+        "Just steps from Via Vittorio Veneto, the iconic street synonymous with Rome’s Dolce Vita, New Suite Barberini is a bright, quiet apartment in a peaceful and safe setting in the heart of Rome.",
+        "The apartment features a bedroom with a double bed, a living room with a sofa bed, an extra single bed for the fifth guest, a kitchenette and a bathroom. It is on the fourth floor of a building with a lift, and guests have exclusive use of the entire apartment. The lift makes access easier for families with pushchairs and guests with reduced mobility. If you use a wheelchair, we can check the lift dimensions and the access route in advance.",
         "### Explore Rome on foot",
-        "Piazza di Spagna, the Trevi Fountain, Villa Borghese and Piazza Barberini are all within walking distance. The nearby Barberini and Spagna metro stations make it easy to explore the rest of the city.",
-        "### Two apartments for larger families and groups",
-        "The apartment next door accommodates up to 13 guests. Subject to availability, you can book both apartments and stay next to each other, with room for up to 18 guests in total."
+        "Piazza di Spagna, the Trevi Fountain, Villa Borghese and Piazza Barberini are all within walking distance. The nearby Barberini and Spagna metro stations make it easy to explore the rest of the city."
       ],
       "facts": "Up to 5 guests · 4th floor with lift"
     },
@@ -248,12 +245,12 @@
       "facts": "Up to 4 guests · Ground floor"
     },
     "maya": {
-      "title": "Quattro Cantoni – Rome",
-      "description": "In the heart of Rome’s Monti neighbourhood, just a short walk from the Basilica of Santa Maria Maggiore and the Colosseum, Quattro Cantoni is a welcoming base for exploring the city on foot.",
+      "title": "Domus Maya – Rome",
+      "description": "In the heart of Rome’s Monti neighbourhood, just a short walk from the Basilica of Santa Maria Maggiore and the Colosseum, Domus Maya is a welcoming base for exploring the city on foot.",
       "paragraphs": [
-        "Via dei Quattro Cantoni 6 · 2 bedrooms · 1 bathroom · Living room · Small terrace · Entire apartment",
-        "In the heart of Rome’s Monti neighbourhood, just a short walk from the Basilica of Santa Maria Maggiore and the Colosseum, Quattro Cantoni is a welcoming base for exploring the city on foot.",
-        "The apartment has two bedrooms, one bathroom, a living room and air conditioning. The charming little terrace is a lovely spot for a morning coffee or a quiet break after a day of sightseeing.",
+        "Via dei Quattro Cantoni 6 · 2 double bedrooms · Kitchen · 1 bathroom · Small terrace · Up to 5 guests · Entire apartment",
+        "In the heart of Rome’s Monti neighbourhood, just a short walk from the Basilica of Santa Maria Maggiore and the Colosseum, Domus Maya is a welcoming base for exploring the city on foot.",
+        "The apartment has two bedrooms, each with a double bed, a kitchen with a sofa for the fifth guest, one bathroom and air conditioning. The charming little terrace is a lovely spot for a morning coffee or a quiet break after a day of sightseeing.",
         "The apartment is on the first floor of a building with a lift, making access easier for families with pushchairs and guests with reduced mobility. If you use a wheelchair, please contact us before booking so we can check the lift dimensions and access route with you.",
         "You’ll have the entire apartment to yourselves, whether you’re travelling as a family, with friends or as couples."
       ],
@@ -344,7 +341,7 @@
         "items": [
           {
             "q": "Can three families book separate apartments in the same building near the Trevi Fountain?",
-            "a": "Yes. [Noah](home:noah), [Chloè](home:chloe) and [Trevi Luxury](home:luxury) are all on the first floor of 53 Via del Tritone. Each family can have its own apartment. Send us your dates and the number of guests in each family so we can check all three together.",
+            "a": "Yes. [Noah](home:noah), [Chloè](home:chloe) and [Trevi Luxury](home:luxury) are all on the first floor of 53 Via del Tritone. Each family can have its own apartment. Noah has two double beds, a double sofa bed and a single bed. Send us your dates and the number of guests in each family so we can check all three together.",
             "contact": true
           },
           {
@@ -374,7 +371,7 @@
           },
           {
             "q": "Is there a two-bedroom, two-bathroom apartment near the Vatican with parking nearby?",
-            "a": "Our apartment at [27 Via Costantino Morin](home:vatican) in Prati has two bedrooms and two bathrooms. There is a paid garage next to the building.",
+            "a": "[Vatican Design Apartment](home:vatican) at 27 Via Costantino Morin in Prati has two bedrooms and two bathrooms. There is a paid garage next to the building.",
             "contact": false
           },
           {
@@ -410,7 +407,7 @@
           },
           {
             "q": "We’re driving to Rome. How do we reach the apartment and where can we park?",
-            "a": "Send us your apartment name and arrival time. We’ll help you check the route against the restricted traffic zone and find a place to unload. There is a paid garage next to the apartment building at [27 Via Costantino Morin](home:vatican).",
+            "a": "Send us your apartment name and arrival time. We’ll help you check the route against the restricted traffic zone and find a place to unload. There is a paid garage next to [Vatican Design Apartment](home:vatican) at 27 Via Costantino Morin.",
             "contact": true
           },
           {

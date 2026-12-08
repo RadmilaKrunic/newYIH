@@ -26,7 +26,7 @@ const WIDE = { ratio: '1290/858', offset: '-75.1163%' };
 export const apartments = [
   { id: 'noah', slug: 'noah', name: 'Noah', title: 'Noah Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'noah', seedPhotos: range(4) },
   { id: 'chloe', slug: 'chloe', name: 'Chloè', title: 'Chloè Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'chloe', seedPhotos: range(9) },
-  { id: 'luxury', slug: 'trevi-luxury', name: 'Trevi Luxury', title: 'Trevi Luxury Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'luxury', seedPhotos: range(8) },
+  { id: 'luxury', slug: 'trevi-luxury', name: 'Trevi Luxury', title: 'Trevi Luxury', zone: 'trevi', address: 'Via del Tritone 53', folder: 'luxury', seedPhotos: range(8) },
   { id: 'linda', slug: 'casa-linda', name: 'Linda', title: 'Casa Linda', zone: 'trevi', address: 'Via del Tritone 53', folder: 'linda', seedPhotos: range(9) },
   { id: 'deluxe', slug: 'deluxe', name: 'Deluxe', title: 'Deluxe Apartment', zone: 'trevi', address: 'Via del Tritone 53', folder: 'deluxe', seedPhotos: range(9) },
   { id: 'babuino72', slug: 'spagna-suite-babuino-72', name: 'Spagna Suite · Babuino 72', title: 'Spagna Suite', zone: 'spagna', address: 'Via del Babuino 72', folder: 'babuino72', seedPhotos: range(10) },
@@ -42,7 +42,7 @@ export const apartments = [
     seedPhotos: ['1.jpg', '0.jpg', ...range(10).slice(2)],
   },
   { id: 'barberini', slug: 'suite-barberini', name: 'New Suite Barberini', title: 'New Suite Barberini', zone: 'veneto', address: 'Via Emilia 47', folder: 'barberini', seedPhotos: range(10) },
-  { id: 'vatican', slug: 'vaticano-prati', name: 'Vaticano · Prati', title: 'Vatican Apartment', zone: 'prati', address: 'Via Costantino Morin 27', folder: 'vatican', seedPhotos: range(10) },
+  { id: 'vatican', slug: 'vaticano-prati', name: 'Vatican Design Apartment', title: 'Vatican Design Apartment', zone: 'prati', address: 'Via Costantino Morin 27', folder: 'vatican', seedPhotos: range(10) },
   {
     id: 'gabriella',
     slug: 'domus-gabriella',
