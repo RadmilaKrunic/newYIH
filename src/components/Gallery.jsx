@@ -58,7 +58,6 @@ export default function Gallery({ home, onClose }) {
         </p>
         {/* A paragraph starting with "### " is a sub-heading inside the home's text. */}
         {paragraphs.map((p) => (p.startsWith('### ') ? <h4 key={p}>{p.slice(4)}</h4> : <p key={p}>{p}</p>))}
-        {address.includes('Tritone') && <p className="access-note">{t('apartments.accessNote')}</p>}
         <div className="location-block">
           <h3>{t('apartments.where')}</h3>
           <p>

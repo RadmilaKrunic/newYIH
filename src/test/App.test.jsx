@@ -63,8 +63,8 @@ describe('App', () => {
     expect(dialog.open).toBe(true);
     expect(within(dialog).getByRole('heading', { name: 'Appartamento Noah – A pochi passi da Fontana di Trevi' })).toBeInTheDocument();
     expect(within(dialog).getByText('Fino a 8 ospiti · 1° piano con ascensore')).toBeInTheDocument();
-    expect(within(dialog).getByText(/circa sette appartamenti nello stesso edificio/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/è stato segnalato un guasto/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/cinque appartamenti nello stesso edificio/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/segnalato un guasto/)).toBeNull();
     expect(within(dialog).getAllByRole('img', { name: /Appartamento Noah – A pochi passi da Fontana di Trevi — foto/ })).toHaveLength(photosFor(apartments[0]).length);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Mostra la mappa' }));
     expect(dialog.querySelector('iframe')).toHaveAttribute('src', expect.stringContaining('Via%20del%20Tritone%2053'));
@@ -224,7 +224,7 @@ describe('App', () => {
     renderApp('/appartamenti/domus-maya/');
     const dialog = await screen.findByRole('dialog');
     expect(dialog.open).toBe(true);
-    expect(within(dialog).getByRole('heading', { level: 2 })).toHaveTextContent('Quattro Cantoni');
+    expect(within(dialog).getByRole('heading', { level: 2 })).toHaveTextContent('Domus Maya');
     expect(document.documentElement.lang).toBe('it');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Chiudi ✕' }));
     await waitFor(() => expect(currentPath()).toBe('/'));
